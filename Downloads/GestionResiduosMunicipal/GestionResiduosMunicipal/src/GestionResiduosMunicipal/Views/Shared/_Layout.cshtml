@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Gestión de Residuos Municipal</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" asp-controller="Home" asp-action="Index">🗑️ Gestión de Residuos</a>
+            <nav>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <span class="user-chip">@User.Identity!.Name (@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)</span>
+                    @if (User.IsInRole("ciudadano"))
+                    {
+                        <a asp-controller="Ciudadano" asp-action="Ubicacion">Mi domicilio</a>
+                    }
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="link-button">Cerrar sesión</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login">Iniciar sesión</a>
+                    <a asp-controller="Account" asp-action="Register">Registrarse</a>
+                }
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert alert-success">@TempData["Mensaje"]</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <p>Sistema Municipal de Gestión de Residuos &copy; @DateTime.Now.Year</p>
+    </footer>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

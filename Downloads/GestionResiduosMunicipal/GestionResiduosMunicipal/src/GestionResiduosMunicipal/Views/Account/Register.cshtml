@@ -1,0 +1,86 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Crear cuenta";
+}
+
+<div class="card">
+    <h1>Crear cuenta</h1>
+
+    <form asp-controller="Account" asp-action="Register" method="post" id="registerForm">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+        <div class="form-group">
+            <label asp-for="Nombre">Nombre completo</label>
+            <input asp-for="Nombre" type="text" autocomplete="name" />
+            <span asp-validation-for="Nombre" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email">Correo electrónico</label>
+            <input asp-for="Email" type="email" autocomplete="email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Telefono">Teléfono (opcional)</label>
+            <input asp-for="Telefono" type="tel" autocomplete="tel" />
+            <span asp-validation-for="Telefono" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Password">Contraseña</label>
+            <input asp-for="Password" type="password" autocomplete="new-password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ConfirmPassword">Confirmar contraseña</label>
+            <input asp-for="ConfirmPassword" type="password" autocomplete="new-password" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Rol">Tipo de cuenta</label>
+            <select asp-for="Rol" id="rolSelect">
+                <option value="ciudadano">Ciudadano</option>
+                <option value="conductor">Conductor</option>
+                <option value="admin">Administrador Municipal</option>
+            </select>
+        </div>
+
+        <div class="form-group conditional-fields" id="camposConductor">
+            <label asp-for="Licencia">Número de licencia</label>
+            <input asp-for="Licencia" type="text" />
+            <label asp-for="VehiculoPlaca" style="margin-top:10px;">Placa del vehículo</label>
+            <input asp-for="VehiculoPlaca" type="text" />
+            <label asp-for="ZonaAsignada" style="margin-top:10px;">Zona asignada (opcional)</label>
+            <input asp-for="ZonaAsignada" type="text" />
+        </div>
+
+        <div class="form-group conditional-fields" id="camposAdmin">
+            <label asp-for="Area">Área municipal</label>
+            <input asp-for="Area" type="text" placeholder="Ej. Limpieza Pública" />
+        </div>
+
+        <button type="submit" class="btn-primary">Crear cuenta</button>
+    </form>
+
+    <p class="link-note">¿Ya tienes cuenta? <a asp-controller="Account" asp-action="Login">Inicia sesión</a></p>
+</div>
+
+@section Scripts {
+    <script>
+        const rolSelect = document.getElementById('rolSelect');
+        const camposConductor = document.getElementById('camposConductor');
+        const camposAdmin = document.getElementById('camposAdmin');
+
+        function actualizarCampos() {
+            const rol = rolSelect.value;
+            camposConductor.style.display = rol === 'conductor' ? 'block' : 'none';
+            camposAdmin.style.display = rol === 'admin' ? 'block' : 'none';
+        }
+        rolSelect.addEventListener('change', actualizarCampos);
+        actualizarCampos();
+    </script>
+}

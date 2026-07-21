@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<h1>Hola, @User.Identity!.Name 👋</h1>
+
+@if (User.IsInRole("ciudadano"))
+{
+    <div class="card" style="max-width:640px;">
+        <h2 style="margin-top:0;">Panel del Ciudadano</h2>
+        <p>Aquí podrás gestionar tu domicilio y, próximamente, reportar puntos críticos de acumulación de basura.</p>
+        <a asp-controller="Ciudadano" asp-action="Ubicacion" class="btn-primary" style="text-decoration:none; display:inline-block;">
+            📍 Configurar mi domicilio
+        </a>
+    </div>
+}
+else if (User.IsInRole("conductor"))
+{
+    <div class="card" style="max-width:640px;">
+        <h2 style="margin-top:0;">Panel del Conductor</h2>
+        <p>Próximamente aquí verás las rutas y servicios especiales asignados a tu zona.</p>
+    </div>
+}
+else if (User.IsInRole("admin"))
+{
+    <div class="card" style="max-width:640px;">
+        <h2 style="margin-top:0;">Panel del Administrador Municipal</h2>
+        <p>Próximamente aquí gestionarás reportes ciudadanos y servicios especiales.</p>
+    </div>
+}
