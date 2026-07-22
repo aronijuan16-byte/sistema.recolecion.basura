@@ -1,0 +1,103 @@
+﻿@{
+    ViewData["Title"] = "Optimización de Rutas";
+}
+
+
+<h1>
+    Optimización de Rutas 🛣️
+</h1>
+
+
+<div class="card" style="max-width:700px;">
+
+
+    <h2>
+        Recomendación automática RF-06
+    </h2>
+
+
+    @if (ViewBag.Camion != null && ViewBag.Ruta != null)
+    {
+
+        <p>
+            El sistema analizó los datos disponibles y recomienda esta asignación:
+        </p>
+
+
+        <hr />
+
+
+        <h3>
+            🚛 Camión recomendado
+        </h3>
+
+
+        <p>
+            <strong>Placa:</strong>
+            @ViewBag.Camion.Placa
+        </p>
+
+
+        <p>
+            <strong>Modelo:</strong>
+            @ViewBag.Camion.Modelo
+        </p>
+
+
+        <p>
+            <strong>Capacidad:</strong>
+            @ViewBag.Camion.CapacidadKg kg
+        </p>
+
+
+        <p>
+            <strong>Estado:</strong>
+            @ViewBag.Camion.Estado
+        </p>
+
+
+
+        <hr />
+
+
+        <h3>
+            🛣️ Ruta recomendada
+        </h3>
+
+
+        <p>
+            <strong>Nombre:</strong>
+            @ViewBag.Ruta.NombreRuta
+        </p>
+
+
+        <p>
+            <strong>Zona:</strong>
+            @ViewBag.Ruta.Zona
+        </p>
+
+
+        <p>
+            <strong>Distancia:</strong>
+            @ViewBag.Ruta.DistanciaKm km
+        </p>
+
+
+        <p>
+            <strong>Tiempo estimado:</strong>
+            @ViewBag.Ruta.TiempoEstimado minutos
+        </p>
+
+
+    }
+    else
+    {
+
+        <p>
+            No hay camiones activos o rutas activas disponibles.
+        </p>
+
+    }
+
+
+</div>

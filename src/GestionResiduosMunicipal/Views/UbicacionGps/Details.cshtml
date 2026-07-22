@@ -1,0 +1,81 @@
+﻿@model GestionResiduosMunicipal.Models.UbicacionGps
+
+@{
+    ViewData["Title"] = "Detalle GPS";
+}
+
+<h1>Detalle Ubicación GPS</h1>
+
+
+<div class="card">
+
+    <div class="card-body">
+
+
+        <h4>Ubicación del Camión</h4>
+
+        <hr />
+
+
+        <dl class="row">
+
+
+            <dt class="col-sm-3">
+                Camión
+            </dt>
+
+            <dd class="col-sm-9">
+
+                @if (Model.Camion != null)
+                {
+                    @Model.Camion.Placa
+                }
+                else
+                {
+                    <span>Sin camión</span>
+                }
+
+            </dd>
+
+
+
+            <dt class="col-sm-3">
+                Latitud
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.Latitud
+            </dd>
+
+
+
+            <dt class="col-sm-3">
+                Longitud
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.Longitud
+            </dd>
+
+
+
+            <dt class="col-sm-3">
+                Fecha y Hora
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.FechaHora
+            </dd>
+
+
+        </dl>
+
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Volver
+        </a>
+
+
+    </div>
+
+</div>

@@ -1,0 +1,111 @@
+﻿@model IEnumerable<GestionResiduosMunicipal.Models.Alerta>
+
+@{
+    ViewData["Title"] = "Alertas";
+}
+
+<h1>Alertas de Recolección</h1>
+
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+
+        <tr>
+            <th>Ciudadano</th>
+            <th>Camión</th>
+            <th>Mensaje</th>
+            <th>Distancia (m)</th>
+            <th>Fecha</th>
+            <th>Leída</th>
+            <th>Acción</th>
+        </tr>
+
+    </thead>
+
+
+    <tbody>
+
+        @foreach (var alerta in Model)
+        {
+            <tr>
+
+                <td>
+
+                    @if (alerta.Usuario != null)
+                    {
+                        @alerta.Usuario.Nombre
+                    }
+                    else
+                    {
+                        <span>Sin usuario</span>
+                    }
+
+                </td>
+
+
+                <td>
+
+                    @if (alerta.Camion != null)
+                    {
+                        @alerta.Camion.Placa
+                    }
+                    else
+                    {
+                        <span>Sin camión</span>
+                    }
+
+                </td>
+
+
+                <td>
+                    @alerta.Mensaje
+                </td>
+
+
+                <td>
+                    @alerta.DistanciaMetros
+                </td>
+
+
+                <td>
+                    @alerta.FechaAlerta
+                </td>
+
+
+                <td>
+
+                    @if (alerta.Leida)
+                    {
+                        <span class="badge bg-success">
+                            Sí
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning">
+                            No
+                        </span>
+                    }
+
+                </td>
+
+
+                <td>
+
+                    <a asp-action="Details"
+                       asp-route-id="@alerta.IdAlerta"
+                       class="btn btn-primary">
+
+                        Ver
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

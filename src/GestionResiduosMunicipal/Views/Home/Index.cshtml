@@ -1,0 +1,216 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<h1>
+    Hola, @User.Identity!.Name 👋
+</h1>
+
+
+@if (User.IsInRole("ciudadano"))
+{
+    <div class="card" style="max-width:640px;">
+
+        <h2>
+            Panel del Ciudadano
+        </h2>
+
+        <p>
+            Gestiona tu domicilio y recibe información del servicio de recojo de basura.
+        </p>
+
+        <a asp-controller="Ciudadano"
+           asp-action="Ubicacion"
+           class="btn-primary">
+
+            📍 Configurar mi domicilio
+
+        </a>
+
+    </div>
+}
+
+
+
+else if (User.IsInRole("conductor"))
+{
+    <div class="card" style="max-width:640px;">
+
+        <h2>
+            Panel del Conductor 🚛
+        </h2>
+
+        <p>
+            Visualización de rutas asignadas y actualización de ubicación GPS.
+        </p>
+
+        <a asp-controller="AsignacionesRuta"
+           asp-action="Index"
+           class="btn-primary">
+
+            📋 Ver rutas asignadas
+
+        </a>
+
+    </div>
+}
+
+
+
+else if (User.IsInRole("admin"))
+{
+
+    <h2>
+        Panel del Administrador Municipal 🏢
+    </h2>
+
+
+    <p>
+        Administración del sistema de gestión de residuos.
+    </p>
+
+
+    <div style="display:flex; gap:20px; flex-wrap:wrap;">
+
+
+        <div class="card">
+            <h3>🚛 Camiones</h3>
+
+            <p>
+                Gestión de vehículos recolectores.
+            </p>
+
+            <a asp-controller="Camiones"
+               asp-action="Index"
+               class="btn-primary">
+
+                Administrar
+
+            </a>
+        </div>
+
+
+
+        <div class="card">
+            <h3>🛣️ Rutas</h3>
+
+            <p>
+                Control y planificación de rutas.
+            </p>
+
+            <a asp-controller="Rutas"
+               asp-action="Index"
+               class="btn-primary">
+
+                Administrar
+
+            </a>
+        </div>
+
+
+
+        <div class="card">
+            <h3>📋 Asignaciones</h3>
+
+            <p>
+                Asignar camiones y rutas.
+            </p>
+
+            <a asp-controller="AsignacionesRuta"
+               asp-action="Index"
+               class="btn-primary">
+
+                Administrar
+
+            </a>
+        </div>
+
+
+
+        <div class="card">
+            <h3>🧭 Optimización de Rutas</h3>
+
+            <p>
+                Calcula una ruta recomendada automáticamente.
+            </p>
+
+            <a asp-controller="OptimizacionRuta"
+               asp-action="Index"
+               class="btn-primary">
+
+                Optimizar
+
+            </a>
+        </div>
+
+
+
+        <div class="card">
+            <h3>📍 Monitoreo GPS</h3>
+
+            <p>
+                Visualización de ubicaciones de camiones.
+            </p>
+
+            <a asp-controller="UbicacionGps"
+               asp-action="Index"
+               class="btn-primary">
+
+                Ver GPS
+
+            </a>
+        </div>
+
+
+
+        <div class="card">
+            <h3>🔔 Alertas</h3>
+
+            <p>
+                Control de alertas de proximidad.
+            </p>
+
+            <a asp-controller="Alertas"
+               asp-action="Index"
+               class="btn-primary">
+
+                Ver alertas
+
+            </a>
+        </div>
+
+
+
+        <!-- NUEVO: DOMICILIOS CIUDADANOS -->
+
+        <div class="card">
+
+            <h3>🏠 Domicilios ciudadanos</h3>
+
+            <p>
+                Ver usuarios que registraron su ubicación de domicilio.
+            </p>
+
+
+            <a asp-controller="Admin"
+               asp-action="Domicilios"
+               class="btn-primary">
+
+                Ver domicilios
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+}
+else
+{
+    <div class="card">
+        <h3>
+            No tienes permisos para acceder al panel.
+        </h3>
+    </div>
+}

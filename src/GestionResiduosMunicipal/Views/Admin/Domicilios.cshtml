@@ -1,0 +1,85 @@
+﻿@model IEnumerable<GestionResiduosMunicipal.Models.Ciudadano>
+
+@{
+    ViewData["Title"] = "Domicilios registrados";
+}
+
+
+<h2>
+    📍 Domicilios registrados
+</h2>
+
+
+<p>
+    Usuarios que registraron su ubicación de domicilio.
+</p>
+
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+
+            <th>
+                Usuario
+            </th>
+
+            <th>
+                Dirección
+            </th>
+
+            <th>
+                Latitud
+            </th>
+
+            <th>
+                Longitud
+            </th>
+
+            <th>
+                Verificado
+            </th>
+
+        </tr>
+    </thead>
+
+
+    <tbody>
+
+        @foreach (var ciudadano in Model)
+        {
+
+            <tr>
+
+                <td>
+                    @ciudadano.Usuario?.Nombre
+                </td>
+
+
+                <td>
+                    @ciudadano.DireccionTexto
+                </td>
+
+
+                <td>
+                    @ciudadano.DomicilioLat
+                </td>
+
+
+                <td>
+                    @ciudadano.DomicilioLng
+                </td>
+
+
+                <td>
+                    @(ciudadano.Verificado ? "✅ Sí" : "❌ No")
+                </td>
+
+            </tr>
+
+        }
+
+    </tbody>
+
+
+</table>

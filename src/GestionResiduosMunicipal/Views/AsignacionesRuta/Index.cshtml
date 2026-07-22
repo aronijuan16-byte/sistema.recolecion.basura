@@ -1,0 +1,85 @@
+﻿@model IEnumerable<GestionResiduosMunicipal.Models.AsignacionRuta>
+
+@{
+    ViewData["Title"] = "Asignaciones de Ruta";
+}
+
+<h1>Asignaciones Ruta - Camión</h1>
+
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>Placa Camión</th>
+            <th>Ruta</th>
+            <th>Zona</th>
+            <th>Fecha Asignación</th>
+            <th>Estado</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>
+                    @if (item.Camion != null)
+                    {
+                        @item.Camion.Placa
+                    }
+                    else
+                    {
+                        <span>Sin camión</span>
+                    }
+                </td>
+
+
+                <td>
+                    @if (item.Ruta != null)
+                    {
+                        @item.Ruta.NombreRuta
+                    }
+                    else
+                    {
+                        <span>Sin ruta</span>
+                    }
+                </td>
+
+
+                <td>
+                    @if (item.Ruta != null)
+                    {
+                        @item.Ruta.Zona
+                    }
+                </td>
+
+
+                <td>
+                    @item.FechaAsignacion.ToShortDateString()
+                </td>
+
+
+                <td>
+                    @item.Estado
+                </td>
+
+
+                <td>
+                    <a asp-action="Details"
+                       asp-route-id="@item.IdAsignacion"
+                       class="btn btn-primary">
+                        Ver
+                    </a>
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
