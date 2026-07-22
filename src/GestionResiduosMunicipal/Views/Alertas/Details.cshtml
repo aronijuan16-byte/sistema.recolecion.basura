@@ -1,0 +1,123 @@
+﻿@model GestionResiduosMunicipal.Models.Alerta
+
+@{
+    ViewData["Title"] = "Detalle Alerta";
+}
+
+<h1>Detalle de Alerta</h1>
+
+
+<div class="card">
+
+    <div class="card-body">
+
+
+        <h4>Información de la alerta</h4>
+
+        <hr />
+
+
+        <dl class="row">
+
+
+            <dt class="col-sm-3">
+                Ciudadano
+            </dt>
+
+            <dd class="col-sm-9">
+
+                @if (Model.Usuario != null)
+                {
+                    @Model.Usuario.Nombre
+                }
+                else
+                {
+                    <span>Sin usuario</span>
+                }
+
+            </dd>
+
+
+
+            <dt class="col-sm-3">
+                Camión
+            </dt>
+
+            <dd class="col-sm-9">
+
+                @if (Model.Camion != null)
+                {
+                    @Model.Camion.Placa
+                }
+                else
+                {
+                    <span>Sin camión</span>
+                }
+
+            </dd>
+
+
+
+            <dt class="col-sm-3">
+                Mensaje
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.Mensaje
+            </dd>
+
+
+
+            <dt class="col-sm-3">
+                Distancia
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.DistanciaMetros metros
+            </dd>
+
+
+
+            <dt class="col-sm-3">
+                Fecha alerta
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.FechaAlerta
+            </dd>
+
+
+
+            <dt class="col-sm-3">
+                Estado lectura
+            </dt>
+
+            <dd class="col-sm-9">
+
+                @if (Model.Leida)
+                {
+                    <span class="badge bg-success">
+                        Leída
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-warning">
+                        Pendiente
+                    </span>
+                }
+
+            </dd>
+
+
+        </dl>
+
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Volver
+        </a>
+
+
+    </div>
+
+</div>

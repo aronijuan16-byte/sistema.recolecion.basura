@@ -1,0 +1,27 @@
+## .NET / Visual Studio
+bin/
+obj/
+*.user
+.vs/
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+
+## Rider / VSCode
+.idea/
+.vscode/
+
+## Secrets (nunca subir credenciales reales)
+appsettings.Production.json
+*.pfx
+
+## OS
+.DS_Store
+Thumbs.db

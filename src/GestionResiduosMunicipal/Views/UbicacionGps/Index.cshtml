@@ -1,0 +1,83 @@
+﻿@model IEnumerable<GestionResiduosMunicipal.Models.UbicacionGps>
+
+@{
+    ViewData["Title"] = "Monitoreo GPS";
+}
+
+
+<h1>
+    📍 Monitoreo GPS de Camiones
+</h1>
+
+
+<p>
+    Ubicación actual registrada de los vehículos recolectores.
+</p>
+
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>Camión</th>
+            <th>Placa</th>
+            <th>Latitud</th>
+            <th>Longitud</th>
+            <th>Fecha y Hora</th>
+            <th>Mapa</th>
+        </tr>
+    </thead>
+
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+
+            <tr>
+
+                <td>
+                    @item.Camion?.Modelo
+                </td>
+
+
+                <td>
+                    @item.Camion?.Placa
+                </td>
+
+
+                <td>
+                    @item.Latitud
+                </td>
+
+
+                <td>
+                    @item.Longitud
+                </td>
+
+
+                <td>
+                    @item.FechaHora
+                </td>
+
+
+                <td>
+
+                    <a class="btn btn-primary"
+                       target="_blank"
+                       href="https://www.google.com/maps?q=@item.Latitud,@item.Longitud">
+
+                        Ver mapa
+
+                    </a>
+
+                </td>
+
+
+            </tr>
+
+        }
+
+    </tbody>
+
+</table>

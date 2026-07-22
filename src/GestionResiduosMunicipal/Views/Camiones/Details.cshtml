@@ -1,0 +1,74 @@
+﻿@model GestionResiduosMunicipal.Models.Camion
+
+@{
+    ViewData["Title"] = "Detalle del Camión";
+}
+
+<h1>Detalle del Camión</h1>
+
+<div class="card">
+    <div class="card-body">
+
+        <h4>Camión: @Model.Placa</h4>
+
+        <hr />
+
+        <dl class="row">
+
+            <dt class="col-sm-3">
+                Placa
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Placa
+            </dd>
+
+
+            <dt class="col-sm-3">
+                Modelo
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Modelo
+            </dd>
+
+
+            <dt class="col-sm-3">
+                Capacidad (Kg)
+            </dt>
+            <dd class="col-sm-9">
+                @Model.CapacidadKg
+            </dd>
+
+
+            <dt class="col-sm-3">
+                Estado
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Estado
+            </dd>
+
+
+            <dt class="col-sm-3">
+                Conductor
+            </dt>
+            <dd class="col-sm-9">
+
+                @if (Model.Conductor != null)
+                {
+                    @Model.Conductor.Licencia
+                }
+                else
+                {
+                    <span>Sin conductor asignado</span>
+                }
+
+            </dd>
+
+        </dl>
+
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Volver
+        </a>
+
+    </div>
+</div>

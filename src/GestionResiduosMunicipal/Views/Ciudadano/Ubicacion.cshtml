@@ -1,0 +1,720 @@
+@model GestionResiduosMunicipal.ViewModels.UbicacionViewModel
+
+@{
+    ViewData["Title"] = "Mi domicilio";
+
+    var tieneUbicacion = Model.Lat != 0 && Model.Lng != 0;
+
+    decimal latInicial = tieneUbicacion ? Model.Lat : -13.3569m;
+    decimal lngInicial = tieneUbicacion ? Model.Lng : -73.8586m;
+}
+
+
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+
+<style>
+
+#mapa{
+    height:500px;
+    width:100%;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+.leaflet-container{
+    height:100%;
+    width:100%;
+}
+
+</style>
+
+
+
+<div class="card">
+
+
+<h2>
+📍 Mi domicilio
+</h2>
+
+
+<p>
+Busca tu dirección, selecciona el punto en el mapa y guarda tu domicilio.
+</p>
+
+
+
+<div style="display:flex;gap:10px;margin-bottom:15px;">
+
+
+<input 
+id="buscadorDireccion"
+class="form-control"
+placeholder="Ej. Plaza de Armas Coracora"
+style="flex:1;" />
+
+
+
+<button 
+type="button"
+id="btnBuscarDireccion"
+class="btn btn-primary">
+
+🔎 Buscar
+
+</button>
+
+
+
+
+<button
+type="button"
+id="btnUbicacionActual"
+class="btn btn-success">
+
+📡 Mi ubicación
+
+</button>
+
+
+</div>
+
+
+
+
+<div id="mapa"></div>
+
+
+
+
+
+<form id="formUbicacion">
+
+
+@Html.AntiForgeryToken()
+
+
+
+<label>
+Latitud
+</label>
+
+
+<input
+id="Lat"
+name="Lat"
+class="form-control"
+readonly
+value="@Model.Lat" />
+
+
+
+<label class="mt-2">
+Longitud
+</label>
+
+
+<input
+id="Lng"
+name="Lng"
+class="form-control"
+readonly
+value="@Model.Lng" />
+
+
+
+
+
+<label class="mt-2">
+Dirección
+</label>
+
+
+<input
+id="DireccionTexto"
+name="DireccionTexto"
+class="form-control"
+value="@Model.DireccionTexto"
+placeholder="Referencia de vivienda" />
+
+
+
+
+
+<br/>
+
+
+<button
+type="submit"
+class="btn btn-primary">
+
+💾 Guardar domicilio
+
+</button>
+
+
+
+<span id="estadoGuardado"
+style="margin-left:15px;font-weight:bold;">
+</span>
+
+
+
+</form>
+
+
+</div>
+
+
+
+
+
+@section Scripts {
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+
+<script>
+
+
+const latInicial =
+@latInicial.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+
+
+const lngInicial =
+@lngInicial.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+
+
+const tieneUbicacion =
+@tieneUbicacion.ToString().ToLower();
+
+
+
+
+const mapa =
+L.map('mapa')
+.setView(
+[latInicial,lngInicial],
+13
+);
+
+
+
+L.tileLayer(
+'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+{
+maxZoom:19,
+attribution:'© OpenStreetMap'
+}
+).addTo(mapa);
+
+
+
+setTimeout(()=>{
+
+mapa.invalidateSize();
+
+},500);
+
+
+
+
+let marcador=null;
+
+
+
+
+function actualizarCampos(lat,lng)
+{
+
+document.getElementById("Lat").value =
+Number(lat).toFixed(8);
+
+
+document.getElementById("Lng").value =
+Number(lng).toFixed(8);
+
+}
+
+
+
+
+
+function colocarMarcador(lat,lng)
+{
+
+
+if(marcador)
+{
+
+marcador.setLatLng(
+[lat,lng]
+);
+
+}
+else
+{
+
+
+marcador =
+L.marker(
+[lat,lng],
+{
+draggable:true
+}
+)
+.addTo(mapa);
+
+
+
+marcador.on(
+"dragend",
+function()
+{
+
+let p =
+marcador.getLatLng();
+
+
+actualizarCampos(
+p.lat,
+p.lng
+);
+
+
+});
+
+
+}
+
+
+
+actualizarCampos(
+lat,
+lng
+);
+
+
+}
+
+
+
+
+
+mapa.on(
+"click",
+function(e)
+{
+
+colocarMarcador(
+e.latlng.lat,
+e.latlng.lng
+);
+
+});
+// ================================
+// BUSCAR DIRECCIÓN
+// ================================
+
+
+document.getElementById("btnBuscarDireccion")
+.addEventListener(
+"click",
+async function()
+{
+
+
+let texto =
+document.getElementById("buscadorDireccion").value;
+
+
+
+if(texto.trim()==="")
+{
+
+alert("Ingrese una dirección");
+
+return;
+
+}
+
+
+
+
+let consulta =
+texto + ", Coracora, Parinacochas, Ayacucho, Peru";
+
+
+
+
+let url =
+"https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=pe&q="
++
+encodeURIComponent(consulta);
+
+
+
+
+
+try
+{
+
+
+let respuesta =
+await fetch(url,
+{
+headers:
+{
+"Accept-Language":"es"
+}
+});
+
+
+
+let datos =
+await respuesta.json();
+
+
+
+
+if(datos.length > 0)
+{
+
+
+let lat =
+parseFloat(datos[0].lat);
+
+
+
+let lng =
+parseFloat(datos[0].lon);
+
+
+
+
+mapa.setView(
+[lat,lng],
+17
+);
+
+
+
+
+colocarMarcador(
+lat,
+lng
+);
+
+
+
+
+document.getElementById("DireccionTexto").value =
+datos[0].display_name;
+
+
+
+}
+else
+{
+
+
+alert(
+"No encontrado. Prueba: Coracora Ayacucho"
+);
+
+
+}
+
+
+
+}
+catch(error)
+{
+
+alert(
+"Error al buscar ubicación"
+);
+
+
+}
+
+
+
+});
+
+
+
+
+
+
+
+// ================================
+// UBICACIÓN ACTUAL
+// ================================
+
+
+document.getElementById("btnUbicacionActual")
+.addEventListener(
+"click",
+function()
+{
+
+
+if(!navigator.geolocation)
+{
+
+alert(
+"Tu navegador no permite ubicación"
+);
+
+return;
+
+}
+
+
+
+
+
+navigator.geolocation.getCurrentPosition(
+
+function(pos)
+{
+
+
+let lat =
+pos.coords.latitude;
+
+
+
+let lng =
+pos.coords.longitude;
+
+
+
+
+
+mapa.setView(
+[lat,lng],
+17
+);
+
+
+
+colocarMarcador(
+lat,
+lng
+);
+
+
+
+},
+
+
+function()
+{
+
+alert(
+"No se pudo obtener ubicación actual"
+);
+
+
+}
+
+
+);
+
+
+
+});
+
+
+
+
+
+
+
+
+// ================================
+// GUARDAR DOMICILIO
+// ================================
+
+
+document.getElementById("formUbicacion")
+.addEventListener(
+"submit",
+async function(e)
+{
+
+
+e.preventDefault();
+
+
+
+let lat =
+document.getElementById("Lat").value;
+
+
+
+let lng =
+document.getElementById("Lng").value;
+
+
+
+
+if(lat==="" || lng==="")
+{
+
+alert(
+"Primero seleccione un punto en el mapa"
+);
+
+return;
+
+}
+
+
+
+
+let token =
+document.querySelector(
+'input[name="__RequestVerificationToken"]'
+).value;
+
+
+
+
+
+let datos =
+new URLSearchParams();
+
+
+
+datos.append(
+"Lat",
+lat
+);
+
+
+
+datos.append(
+"Lng",
+lng
+);
+
+
+
+datos.append(
+"DireccionTexto",
+document.getElementById("DireccionTexto").value
+);
+
+
+
+
+
+
+try
+{
+
+
+let respuesta =
+await fetch(
+'@Url.Action("GuardarUbicacion", "Ciudadano")',
+{
+
+method:"POST",
+
+headers:
+{
+
+"Content-Type":
+"application/x-www-form-urlencoded",
+
+
+"RequestVerificationToken":
+token
+
+},
+
+
+body:datos
+
+
+});
+
+
+
+
+let texto = await respuesta.text();
+
+console.log(texto);
+
+let resultado = JSON.parse(texto);
+
+
+
+
+let estado =
+document.getElementById("estadoGuardado");
+
+
+
+
+if(resultado.exito)
+{
+
+
+estado.textContent =
+"✅ Éxito: tu domicilio fue guardado correctamente.";
+
+
+estado.style.color =
+"green";
+
+
+}
+else
+{
+
+
+                            if (resultado.exito) {
+                                alert("✅ Domicilio guardado exitosamente");
+                            }
+                            else {
+                                alert("❌ " + resultado.mensaje);
+                            }
+
+estado.style.color =
+"red";
+
+
+}
+
+
+
+}
+catch(error)
+{
+    console.error(error);
+
+    document.getElementById("estadoGuardado").textContent =
+    "❌ ERROR: " + error.message;
+
+    document.getElementById("estadoGuardado").style.color="red";
+}
+
+
+
+});
+
+
+
+</script>
+
+}

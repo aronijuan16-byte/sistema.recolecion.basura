@@ -1,0 +1,62 @@
+﻿@model IEnumerable<GestionResiduosMunicipal.Models.Camion>
+
+@{
+    ViewData["Title"] = "Camiones";
+}
+
+<h1>Camiones Recolectores</h1>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Placa</th>
+            <th>Modelo</th>
+            <th>Capacidad Kg</th>
+            <th>Estado</th>
+            <th>Conductor</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var camion in Model)
+        {
+            <tr>
+                <td>
+                    @camion.Placa
+                </td>
+
+                <td>
+                    @camion.Modelo
+                </td>
+
+                <td>
+                    @camion.CapacidadKg
+                </td>
+
+                <td>
+                    @camion.Estado
+                </td>
+
+                <td>
+                    @if (camion.Conductor != null)
+                    {
+                        @camion.Conductor.IdUsuario
+                    }
+                    else
+                    {
+                        <span>Sin conductor</span>
+                    }
+                </td>
+
+                <td>
+                    <a asp-action="Details"
+                       asp-route-id="@camion.IdCamion"
+                       class="btn btn-primary">
+                        Ver
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

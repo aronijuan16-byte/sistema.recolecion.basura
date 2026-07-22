@@ -1,0 +1,75 @@
+﻿@model GestionResiduosMunicipal.Models.Ruta
+
+@{
+    ViewData["Title"] = "Detalle de Ruta";
+}
+
+<h1>Detalle de Ruta</h1>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <h4>
+            @Model.NombreRuta
+        </h4>
+
+        <hr />
+
+        <dl class="row">
+
+            <dt class="col-sm-3">
+                Nombre Ruta
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.NombreRuta
+            </dd>
+
+
+            <dt class="col-sm-3">
+                Zona
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.Zona
+            </dd>
+
+
+            <dt class="col-sm-3">
+                Distancia Km
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.DistanciaKm Km
+            </dd>
+
+
+            <dt class="col-sm-3">
+                Tiempo Estimado
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.TiempoEstimado minutos
+            </dd>
+
+
+            <dt class="col-sm-3">
+                Estado
+            </dt>
+
+            <dd class="col-sm-9">
+                @Model.Estado
+            </dd>
+
+
+        </dl>
+
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Volver
+        </a>
+
+    </div>
+
+</div>

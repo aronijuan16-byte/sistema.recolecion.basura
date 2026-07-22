@@ -1,0 +1,66 @@
+﻿@model IEnumerable<GestionResiduosMunicipal.Models.Ruta>
+
+@{
+    ViewData["Title"] = "Rutas";
+}
+
+<h1>Rutas de Recolección</h1>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>Nombre Ruta</th>
+            <th>Zona</th>
+            <th>Distancia Km</th>
+            <th>Tiempo Estimado</th>
+            <th>Estado</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+
+
+    <tbody>
+
+        @foreach (var ruta in Model)
+        {
+            <tr>
+
+                <td>
+                    @ruta.NombreRuta
+                </td>
+
+                <td>
+                    @ruta.Zona
+                </td>
+
+                <td>
+                    @ruta.DistanciaKm
+                </td>
+
+                <td>
+                    @ruta.TiempoEstimado minutos
+                </td>
+
+                <td>
+                    @ruta.Estado
+                </td>
+
+                <td>
+
+                    <a asp-action="Details"
+                       asp-route-id="@ruta.IdRuta"
+                       class="btn btn-primary">
+
+                        Ver
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
