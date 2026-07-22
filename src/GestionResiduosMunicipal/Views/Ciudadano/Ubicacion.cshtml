@@ -1,0 +1,127 @@
+@model UbicacionViewModel
+@{
+    ViewData["Title"] = "Mi domicilio";
+    var tieneUbicacion = (bool)(ViewBag.TieneUbicacion ?? false);
+    var latInicial = tieneUbicacion ? Model.Lat : -12.0464m;   // Lima, Perú por defecto
+    var lngInicial = tieneUbicacion ? Model.Lng : -77.0428m;
+}
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<div class="card" style="max-width:720px;">
+    <h1 style="margin-top:0;">Mi domicilio</h1>
+    <p>Selecciona tu domicilio principal haciendo clic en el mapa, o usa el botón para detectar tu ubicación actual.</p>
+
+    <button type="button" id="btnUsarUbicacionActual" class="btn-secondary" style="margin-bottom:10px;">
+        📡 Usar mi ubicación actual
+    </button>
+
+    <div id="mapa"></div>
+
+    <form id="formUbicacion">
+        @Html.AntiForgeryToken()
+        <div class="form-group">
+            <label for="Lat">Latitud</label>
+            <input type="text" id="Lat" name="Lat" value="@Model.Lat" readonly />
+        </div>
+        <div class="form-group">
+            <label for="Lng">Longitud</label>
+            <input type="text" id="Lng" name="Lng" value="@Model.Lng" readonly />
+        </div>
+        <div class="form-group">
+            <label for="DireccionTexto">Referencia de la dirección (opcional)</label>
+            <input type="text" id="DireccionTexto" name="DireccionTexto" value="@Model.DireccionTexto"
+                   placeholder="Ej. Av. Principal 123, a media cuadra del parque" />
+        </div>
+        <button type="submit" class="btn-primary">Guardar domicilio</button>
+        <span id="estadoGuardado" style="margin-left:12px; font-size:0.9rem;"></span>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const latInicial = @latInicial.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        const lngInicial = @lngInicial.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        const tieneUbicacion = @tieneUbicacion.ToString().ToLower();
+
+        const mapa = L.map('mapa').setView([latInicial, lngInicial], tieneUbicacion ? 16 : 12);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(mapa);
+
+        let marcador = tieneUbicacion ? L.marker([latInicial, lngInicial], { draggable: true }).addTo(mapa) : null;
+
+        function colocarMarcador(lat, lng) {
+            if (marcador) {
+                marcador.setLatLng([lat, lng]);
+            } else {
+                marcador = L.marker([lat, lng], { draggable: true }).addTo(mapa);
+                marcador.on('dragend', () => {
+                    const pos = marcador.getLatLng();
+                    actualizarCampos(pos.lat, pos.lng);
+                });
+            }
+            actualizarCampos(lat, lng);
+        }
+
+        function actualizarCampos(lat, lng) {
+            document.getElementById('Lat').value = lat.toFixed(8);
+            document.getElementById('Lng').value = lng.toFixed(8);
+        }
+
+        mapa.on('click', (e) => colocarMarcador(e.latlng.lat, e.latlng.lng));
+
+        document.getElementById('btnUsarUbicacionActual').addEventListener('click', () => {
+            const estado = document.getElementById('estadoGuardado');
+            if (!navigator.geolocation) {
+                estado.textContent = 'Tu navegador no soporta geolocalización.';
+                return;
+            }
+            estado.textContent = 'Obteniendo ubicación...';
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const { latitude, longitude } = pos.coords;
+                    mapa.setView([latitude, longitude], 17);
+                    colocarMarcador(latitude, longitude);
+                    estado.textContent = 'Ubicación detectada. Ajusta el pin si es necesario y guarda.';
+                },
+                () => {
+                    estado.textContent = 'No se pudo obtener tu ubicación. Selecciónala manualmente en el mapa.';
+                }
+            );
+        });
+
+        document.getElementById('formUbicacion').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const estado = document.getElementById('estadoGuardado');
+            const lat = document.getElementById('Lat').value;
+            const lng = document.getElementById('Lng').value;
+
+            if (!lat || !lng) {
+                estado.textContent = 'Selecciona un punto en el mapa antes de guardar.';
+                return;
+            }
+
+            const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+            const formData = new URLSearchParams();
+            formData.append('Lat', lat);
+            formData.append('Lng', lng);
+            formData.append('DireccionTexto', document.getElementById('DireccionTexto').value);
+
+            const resp = await fetch('@Url.Action("GuardarUbicacion", "Ciudadano")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'RequestVerificationToken': token
+                },
+                body: formData
+            });
+            const data = await resp.json();
+            estado.textContent = data.mensaje;
+            estado.style.color = data.exito ? '#1b5e20' : '#c62828';
+        });
+    </script>
+}

@@ -1,0 +1,35 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="card">
+    <h1>Iniciar sesión</h1>
+
+    <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+        <div class="form-group">
+            <label asp-for="Email">Correo electrónico</label>
+            <input asp-for="Email" type="email" autocomplete="email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Password">Contraseña</label>
+            <input asp-for="Password" type="password" autocomplete="current-password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label style="display:inline-flex; align-items:center; gap:8px; font-weight:400;">
+                <input asp-for="RememberMe" type="checkbox" style="width:auto;" /> Recordarme
+            </label>
+        </div>
+
+        <button type="submit" class="btn-primary">Ingresar</button>
+    </form>
+
+    <p class="link-note">¿No tienes cuenta? <a asp-controller="Account" asp-action="Register">Regístrate aquí</a></p>
+</div>
